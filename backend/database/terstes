@@ -1,0 +1,52 @@
+import mysql.connector
+from mysql.connector import Error
+
+from mysql.connector import pooling
+from mysql.connector import Error
+
+
+class DatabaseConnectionPool:
+    _instance = None
+    _connection_pool = None
+
+    def __new__(cls):
+        """Ensure only one instance of the connection pool is created"""
+        if cls._instance is None:
+            cls._instance = super(DatabaseConnectionPool, cls).__new__(cls)
+            cls._connection_pool = cls._create_connection_pool()
+        return cls._instance
+
+    @staticmethod
+    def _create_connection_pool():
+        """Create the MySQL connection pool with a size of 40"""
+        try:
+            connection_pool = pooling.MySQLConnectionPool(
+                pool_name="mypool",
+                pool_size=30,  # Set the pool size to 40
+                host="172.31.47.30",  # Database host
+                user="root",  # MySQL user
+                password="example",  # MySQL password
+                database="insurance_db"  # Database name
+            )
+            print("Connection pool created successfully.")
+            return connection_pool
+        except Error as e:
+            print(f"Error creating connection pool: {e}")
+            return None
+
+    def get_connection(self):
+        """Retrieve a connection from the pool"""
+        if self._connection_pool:
+            return self._connection_pool.get_connection()
+        else:
+            print("Connection pool not available.")
+            return None
+
+# Usage
+
+# Usage
+def get_db_connection():
+    # We are using the singleton pattern here to always get the same connection instance
+    db_connection = DatabaseConnectionPool()
+    return db_connection.get_connection()
+

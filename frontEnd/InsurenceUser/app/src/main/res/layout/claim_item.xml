@@ -1,0 +1,117 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <!-- Table for Header Row -->
+    <TableLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:stretchColumns="1">
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/border2"> <!-- Apply border to the TableRow -->
+
+            <TextView
+                android:id="@+id/tvClaimStatusHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Status"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center"
+            android:background="@drawable/border2" /> <!-- Apply border to each TextView -->
+
+            <TextView
+                android:id="@+id/tvHospitalNameHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Hospital"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center"
+            android:background="@drawable/border2" />
+
+            <TextView
+                android:id="@+id/tvInsuranceCompanyHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Insurance"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center"
+            android:background="@drawable/border2" />
+
+            <TextView
+                android:id="@+id/tvPolicyNumberHeader"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Policy"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center"
+            android:background="@drawable/border2" />
+
+        </TableRow>
+    </TableLayout>
+
+    <!-- Table for Data Rows -->
+    <TableLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:stretchColumns="1"
+        android:background="@drawable/border">
+
+        <TableRow>
+            <TextView
+                android:id="@+id/tvClaimStatus"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Claim Status"
+                android:textSize="14sp"
+                android:gravity="center"
+            android:background="@drawable/border" />
+
+            <TextView
+                android:id="@+id/tvHospitalName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Hospital Name"
+                android:textSize="14sp"
+                android:gravity="center"
+            android:background="@drawable/border" />
+
+            <TextView
+                android:id="@+id/tvInsuranceCompany"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Insurance Company"
+                android:textSize="14sp"
+                android:gravity="center"
+            android:background="@drawable/border" />
+
+            <TextView
+                android:id="@+id/tvPolicyNumber"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Policy Number"
+                android:textSize="14sp"
+                android:gravity="center"
+            android:background="@drawable/border" />
+
+        </TableRow>
+
+    </TableLayout>
+</LinearLayout>
+

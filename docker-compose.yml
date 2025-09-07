@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+
+  flask-app:
+    build: ./backend/
+    ports:
+      - "5000:5000"
+    restart: always
+    depends_on:
+      - mysql-db
+    volumes:
+      - .:/app
+    networks:
+      - app-network
+
+  mysql:
+    image: mysql:latest
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: example # Set the root password for MySQL
+      MYSQL_DATABASE: example_db    # Create a database on startup (optional)
+      MYSQL_USER: user              # Create a user
+      MYSQL_PASSWORD: userpassword  # Set password for the user
+    volumes:
+      - mysql_data:/var/lib/mysql    # Persist data between container restarts
+    ports:
+      - "3306:3306"                  # Expose MySQL on port 3306
+    networks:
+      - app-network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: mysql              # Link to MySQL container
+      PMA_PORT: 3306               # Port for MySQL container
+      MYSQL_ROOT_PASSWORD: example # Same password as for MySQL root user
+    ports:
+      - "8080:80"                  # Expose PHPMyAdmin on port 8080
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
